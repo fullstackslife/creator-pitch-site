@@ -1,4 +1,4 @@
-﻿# Creator Pitch Site
+# Creator Pitch Site
 
 A creator-facing pitch site for Fullstacks.us. It backs up the Facebook Creator and Website Outreach Program: when outreach starts a conversation with a creator or with someone asking for a website, this site is the link that shows them what is on offer.
 
@@ -22,15 +22,15 @@ The outreach program plan and tracker live in the Google Sheet "Facebook Creator
 
 - Static HTML, CSS and JavaScript, served by GitHub Pages from the `main` branch root.
 - Mobile-first, fast, no build step, no framework.
-- Neon is available later if a form store or backend is needed. Do not wire Neon in yet, and never put backend secrets in this repo.
+- The contact form posts to a small Vercel function in `backend/api/contact.js`. That function sends the inquiry as an email through the AgentMail API from `creators@fullstacks.us` to itself, with the submitter's email as the reply-to. The function reads its AgentMail key from the `AGENTMAIL_API_KEY` environment variable in Vercel. No keys or secrets live in this repo.
+- If the endpoint fails, the page keeps the typed text and shows `creators@fullstacks.us` as the fallback contact.
 
-## Freebuff handoff
-
-The pitch site build-out (issue 1) was completed directly on `main`. Issue 2 remains open for Freebuff, RPA style: PR back to `main`, Muse grades the PR against the issue checklist before merge.
+## Handoff
 
 - Issue 1: build out the full pitch site from this scaffold. (Done, on `main`.)
-- Issue 2: creator interest / contact form, front-end first, endpoint pluggable, Neon as the planned store.
+- Issue 2: creator interest / contact form, front-end first, Neon as the planned store. (Superseded by issue 3.)
+- Issue 3: replace the old chat-app contact link with an AgentMail contact form. (Done, on `main`.)
 
 ## Status
 
-Live at https://creators.fullstacks.us/ on GitHub Pages with the custom domain set by the CNAME file. The full one-page pitch site is built out: hero, the problem, websites, clipping, how it works, FAQ, and a closing contact section. Contact CTAs go to Brian on Messenger. Issue 2 (contact form) is still open as future work.
+Live at https://creators.fullstacks.us/ on GitHub Pages with the custom domain set by the CNAME file. The full one-page pitch site is built out: hero, the problem, websites, clipping, how it works, FAQ, and a closing contact section with the contact form and the email fallback.

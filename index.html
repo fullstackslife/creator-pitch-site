@@ -28,7 +28,7 @@
       <h1>You make the content. Own the home it lives in.</h1>
       <p class="lead">If your whole business sits on a social profile, you are renting it. The platform sets the terms, changes the rules, and holds the keys. Fullstacks builds you a website that is actually yours, and, only with your permission, clips your content to put it in front of more people.</p>
       <p class="hero-ctas">
-        <a class="btn" href="https://m.me/rastamantic">Talk to us</a>
+        <a class="btn" href="#contact">Talk to us</a>
         <a class="btn btn-ghost" href="#clipping">See how clipping works</a>
       </p>
       <p class="hero-note">Two ways to work with us: a website you own, or clips that get you seen. Both start with a conversation, and neither starts without you.</p>
@@ -135,7 +135,7 @@
         <article class="step">
           <p class="step-num">1</p>
           <h3>We talk</h3>
-          <p>You message us on Messenger. We look at your content and what you are trying to build. No forms to fill out, no sales script, just a conversation.</p>
+          <p>You send us a short message with the form below. We look at your content and what you are trying to build. No sales script, just a conversation.</p>
         </article>
         <article class="step">
           <p class="step-num">2</p>
@@ -182,9 +182,40 @@
 
   <section id="contact" class="section section-dark cta-section">
     <div class="wrap">
+      <p class="kicker kicker-light">Contact</p>
       <h2>Start with a conversation</h2>
-      <p class="section-lead">Whether you want a website of your own, or you are open to us clipping your content with your permission, it starts the same way: a message. Tell us what you make and what you are trying to build, and we will talk through what makes sense.</p>
-      <p><a class="btn" href="https://m.me/rastamantic">Message us on Messenger</a></p>
+      <p class="section-lead">Whether you want a website of your own, or you are open to us clipping your content with your permission, it starts the same way: a message. Send a short one below. Tell us what you make and what you are trying to build, and we will talk through what makes sense.</p>
+
+      <form id="contact-form" class="contact-form">
+        <div class="form-field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required maxlength="200">
+        </div>
+        <div class="form-field">
+          <label for="email">Your email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254">
+        </div>
+        <div class="form-field">
+          <label for="link">Link to your page or channel</label>
+          <input id="link" name="link" type="text" inputmode="url" placeholder="https://" maxlength="1000">
+        </div>
+        <fieldset class="form-field interest-group">
+          <legend>What do you want?</legend>
+          <label class="choice"><input type="radio" name="interest" value="website" required> <span>Website help</span></label>
+          <label class="choice"><input type="radio" name="interest" value="clipping"> <span>Permission to clip and share my content</span></label>
+          <label class="choice"><input type="radio" name="interest" value="both"> <span>Both</span></label>
+        </fieldset>
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required maxlength="5000"></textarea>
+        </div>
+        <p class="form-actions">
+          <button class="btn" type="submit" id="send-button">Send message</button>
+        </p>
+        <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+      </form>
+
+      <p class="contact-fallback">Prefer email? Write to <a href="mailto:creators@fullstacks.us">creators@fullstacks.us</a>.</p>
       <p class="hero-note">No pressure and no obligation. If it is not a fit, you will know fast.</p>
     </div>
   </section>
@@ -195,9 +226,121 @@
   <div class="wrap footer-in">
     <p class="footer-brand">Fullstacks<span class="brand-dot">.</span></p>
     <p>Websites and clipping for creators. Your content, your home, your audience.</p>
-    <p><a href="https://m.me/rastamantic">Message us on Messenger</a></p>
+    <p><a href="mailto:creators@fullstacks.us">creators@fullstacks.us</a></p>
   </div>
 </footer>
+
+<script>
+  // Contact form submit target. Change this only if the endpoint moves.
+  var FORM_ENDPOINT = "https://creators-pitch-intake.vercel.app/api/contact";
+
+  (function () {
+    "use strict";
+
+    var CONTACT_EMAIL = "creators@fullstacks.us";
+    var SUBJECT = "New creator inquiry - creators.fullstacks.us";
+    var WANT_LABELS = {
+      website: "Website help",
+      clipping: "Permission to clip and share my content",
+      both: "Both"
+    };
+
+    var form = document.getElementById("contact-form");
+    var sendButton = document.getElementById("send-button");
+    var statusBox = document.getElementById("form-status");
+
+    function readValues() {
+      var data = new FormData(form);
+      var interest = data.get("interest");
+      return {
+        name: String(data.get("name") || "").trim(),
+        email: String(data.get("email") || "").trim(),
+        link: String(data.get("link") || "").trim(),
+        interest: typeof interest === "string" ? interest : "",
+        message: String(data.get("message") || "").trim()
+      };
+    }
+
+    function buildMailto(values) {
+      var lines = [
+        "Name: " + values.name,
+        "Email: " + values.email,
+        "Page or channel: " + (values.link || "(left blank)"),
+        "Wants: " + (WANT_LABELS[values.interest] || values.interest),
+        "",
+        "Message:",
+        values.message
+      ];
+      return "mailto:" + CONTACT_EMAIL +
+        "?subject=" + encodeURIComponent(SUBJECT) +
+        "&body=" + encodeURIComponent(lines.join("\r\n"));
+    }
+
+    function showStatus(message, withFallback, values) {
+      statusBox.textContent = "";
+      statusBox.hidden = false;
+      if (withFallback) {
+        statusBox.className = "form-status form-status-error";
+        statusBox.appendChild(document.createTextNode(message + " "));
+        var link = document.createElement("a");
+        link.href = buildMailto(values);
+        link.textContent = CONTACT_EMAIL;
+        statusBox.appendChild(link);
+        statusBox.appendChild(document.createTextNode(" to send it from your email app."));
+      } else {
+        statusBox.className = "form-status form-status-ok";
+        statusBox.textContent = message;
+      }
+      statusBox.focus();
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      var values = readValues();
+      sendButton.disabled = true;
+      sendButton.textContent = "Sending...";
+      statusBox.hidden = true;
+
+      fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(values)
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("Endpoint returned " + response.status);
+          }
+          return response.json();
+        })
+        .then(function (data) {
+          if (!data || !data.ok) {
+            throw new Error("Endpoint did not confirm");
+          }
+          form.reset();
+          showStatus(
+            "Your message was sent. We will reply to the email address you gave us.",
+            false,
+            values
+          );
+        })
+        .catch(function () {
+          showStatus(
+            "Your message could not be sent. Your text is still here, so nothing is lost. Email",
+            true,
+            values
+          );
+        })
+        .then(function () {
+          sendButton.disabled = false;
+          sendButton.textContent = "Send message";
+        });
+    });
+  })();
+</script>
 
 </body>
 </html>
