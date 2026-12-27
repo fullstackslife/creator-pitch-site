@@ -1,4 +1,4 @@
-# Creator Pitch Site
+﻿# Creator Pitch Site
 
 A creator-facing pitch site for Fullstacks.us. It backs up the Facebook Creator and Website Outreach Program: when outreach starts a conversation with a creator or with someone asking for a website, this site is the link that shows them what is on offer.
 
@@ -26,11 +26,11 @@ The outreach program plan and tracker live in the Google Sheet "Facebook Creator
 
 ## Freebuff handoff
 
-This repo is scaffolding. Freebuff builds it out from the GitHub issues in this repo, RPA style: one issue at a time, PR back to `main`, Muse grades the PR against the issue checklist before merge.
+The pitch site build-out (issue 1) was completed directly on `main`. Issue 2 remains open for Freebuff, RPA style: PR back to `main`, Muse grades the PR against the issue checklist before merge.
 
-- Issue 1: build out the full pitch site from this scaffold.
+- Issue 1: build out the full pitch site from this scaffold. (Done, on `main`.)
 - Issue 2: creator interest / contact form, front-end first, endpoint pluggable, Neon as the planned store.
 
 ## Status
 
-Scaffold only. Sections, copy structure and styling are in place so the build-out has a real starting point.
+Live at https://creators.fullstacks.us/ on GitHub Pages with the custom domain set by the CNAME file. The full one-page pitch site is built out: hero, the problem, websites, clipping, how it works, FAQ, and a closing contact section. Contact CTAs go to Brian on Messenger. Issue 2 (contact form) is still open as future work.
